@@ -3,8 +3,8 @@ using System.Runtime.InteropServices;
 using BenchmarkDotNet.Running;
 using Helpers;
 
-ThreadPool.SetMinThreads(32, 32);
-await Task.WhenAll(Enumerable.Range(0, 64).Select(_ => Task.Delay(100)));
+// ThreadPool.SetMinThreads(32, 32);
+// await Task.WhenAll(Enumerable.Range(0, 64).Select(_ => Task.Delay(100)));
 // ConcurrentListAlternativesForEach concurrentListAlternatives = new ConcurrentListAlternativesForEach();
 // concurrentListAlternatives.ThreadCount = 3;
 // concurrentListAlternatives.TotalSize = 17;
@@ -24,12 +24,12 @@ await Task.WhenAll(Enumerable.Range(0, 64).Select(_ => Task.Delay(100)));
 // System.Console.WriteLine(alt.ProcessViaPreAllocated().Order().ToPrintVersion());
 // System.Console.WriteLine(alt.ProcessViaConcurrentQueue().Order().ToPrintVersion());
 
-BenchmarkRunner.Run<ConcurrentListAlternatives>();
-BenchmarkRunner.Run<ConcurrentListAlternativesForEach>();
-BenchmarkRunner.Run<ConcurrentListAlternativesThreads>();
+// BenchmarkRunner.Run<ConcurrentListAlternatives>();
+// BenchmarkRunner.Run<ConcurrentListAlternativesForEach>();
+// BenchmarkRunner.Run<ConcurrentListAlternativesThreads>();
 
 
-
+BenchmarkRunner.Run<GrpcRepeatedFieldCollectionsBenchs>();
 
 // Ignore for now
 
@@ -44,19 +44,4 @@ BenchmarkRunner.Run<ConcurrentListAlternativesThreads>();
 // Console.WriteLine(new[]{"qwerrt", "_ab_", "ab"}.IndexOfAny(sv)); // 2 
 // Console.WriteLine(new[]{"qwerrt", "_ab_", "cd"}.IndexOfAny(sv)); // 2 
 
-// List<MyButton> buttons = new(){new(){MyEvent = ""},new(){MyEvent = ""}};
-// Dictionary<string, int> stats = new Dictionary<string, int>();
 
-// foreach (var button in  buttons)
-// {
-//     ref var value = ref CollectionsMarshal.GetValueRefOrAddDefault(stats, button.MyEvent, out _);
-
-//     value++;
-// }
-
-// System.Console.WriteLine(stats[""]);
-
-// class MyButton
-// {
-//     public required string MyEvent { get; set; }
-// }

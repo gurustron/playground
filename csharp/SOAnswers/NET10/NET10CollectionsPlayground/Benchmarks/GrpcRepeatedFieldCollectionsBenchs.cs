@@ -8,7 +8,9 @@ using ProtoTest;
 // [DisassemblyDiagnoser]
 public class GrpcRepeatedFieldCollectionsBenchs
 {
-    [Params(1, 8, 9, 25, 299)]
+    [Params(
+        // 1, 8, 9, 25, 
+        299)]
     public int CollectionSize;
 
     [GlobalSetup]
@@ -50,4 +52,10 @@ public class GrpcRepeatedFieldCollectionsBenchs
         }
         return result;
     }
+
+    [Benchmark]
+    public SampleMessage ViaDirectCopyWithRemap() => new SampleMessage
+    {
+        Names = { Strings.Select(s => s) }
+    };
 }

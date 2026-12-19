@@ -3,7 +3,7 @@
 Console.WriteLine("Hello, World!");
 
 var d = new Dictionary<int,int>();
-
+System.Console.WriteLine(d[1]);
 
 //System.Collections.Generic.Dictionary`2<int32, int32>::set_Item(!0, !1)
 d[1]=1;
